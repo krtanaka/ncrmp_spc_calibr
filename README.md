@@ -54,8 +54,11 @@ Run scripts from the repository root in this order:
 Rscript script/0_compare_nspc_data.R
 Rscript script/1_run_calibr.R
 Rscript script/2_coefficients.R
-Rscript script/3_plots.R
 ```
+
+Then open `script/3_plots.R` in RStudio, choose the measurement, region and
+species near the top, and run the setup and data preparation sections before
+running the plots you need. The script has instructions for each section.
 
 `1_run_calibr.R` uses I-only nSPC data for calibration and runs both GLM and
 GLMM for abundance and biomass across the five regions and belt/tow methods.
@@ -76,53 +79,33 @@ must not be used as a divisor.
 `2_coefficients.R` summarizes the GLM results and accepts optional species
 codes to limit which coefficient plots are refreshed. `3_plots.R` uses the
 I-only reference so its calibrated outputs match the calibration coefficients;
-it defaults to abundance/APVI/SAMOA and accepts an optional metric and region:
+it starts with abundance/APVI/SAMOA selected. Change those choices in the
+script and rerun data preparation to plot a different species or region.
 
 ```powershell
 Rscript script/1_run_calibr.R APVI
 Rscript script/2_coefficients.R APVI
 Rscript script/1_run_calibr.R APVI abund MARIAN GLMM tow
-Rscript script/3_plots.R abund NWHI
-Rscript script/3_plots.R biom NWHI
-Rscript script/3_plots.R abund NWHI maps
-Rscript script/3_plots.R biom MARIAN maps CAIG
 ```
 
-The optional `maps` selection refreshes only the four map outputs using the
-existing calibrated dataset; a fourth argument selects a species instead of
-the default APVI. Run the full plotting command first if that dataset is
-missing or needs updating.
+Plots are saved under `output/plot`. To create map B, run the regional
+overview and map C sections in order; the other map sections can be run
+independently after setup and data preparation.
 
 Maps use the R `sf` package and the bundled Natural Earth 1:10m land polygons
-([Natural Earth](https://www.naturalearthdata.com/), public domain) for
-regional views. Island-detail panels use 2025 EOxCloudless imagery (modified
-Copernicus Sentinel data) from [EOX](https://cloudless.eox.at/) under
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-The imagery and maps containing it are for non-commercial use and subject to
-share-alike requirements; check the [EOX terms](https://cloudless.eox.at/license-non-commercial)
-before reuse. Imagery is historical, may have gaps, and is not navigation-grade.
-These panels require the R `curl`, `jpeg` and `png` packages and an internet connection when the
-imagery is not already cached. Whole-degree public map tiles are downloaded
-and cached locally in `data/.eox_2025_cache/`; precise survey coordinates are
-not sent to the imagery service. If EOX reports that a high-resolution tile is
-unavailable, a lower-resolution tile is used with a warning; other download
-errors or invalid tiles stop the map run.
-The survey map (`map_a`) defaults to island-faceted satellite panels, tightly
-zoomed to positive-observation extents. Each bubble is one calibrated input
-record at its original coordinates, without spatial aggregation or coordinate
-rounding. Color identifies survey method; larger bubbles with white outlines
-show abundance or biomass on one shared size scale, capped at the 99th
-percentile. Zero observations are not plotted; islands without positive
-observations are labeled and use the extent of their surveyed locations.
-The composite map (`map_b`) combines the regional overview with island-detail
-panels, each with its own scale. The overview shows means of positive
-observations in 0.1-degree cells; its legend is separate from the island legend.
-The island-detail map averages all composite observations at each location,
-including zeros, and shows zero means as white points. Additional close-ups
-supplement full-island views when outlying coordinates compress the map.
-The year-by-method map (`map_d`) groups years by survey method, with a shared
-regional extent and legend. It shows mean positive observations in 0.1-degree
-cells; use the island-detail panels to inspect small or widely separated islands.
+([Natural Earth](https://www.naturalearthdata.com/), public domain). They
+use simple coastlines rather than satellite imagery and do not download tiles.
+Existing maps made with EOx imagery retain the license terms shown on them.
+
+The survey map (`map_a`) shows individual positive observations at their
+original coordinates, colored by method. Islands without positive observations
+have no points. The composite map (`map_b`) combines a regional overview with
+the island map (`map_c`). The overview averages positive observations in
+0.1-degree cells; the island map averages all observations at each location,
+including zeros, which are shown as white points. Island panels have
+independent axes and do not include close-ups. The method-and-year map
+(`map_d`) shows positive observations averaged in 0.1-degree cells. Positive
+values in the maps are capped at the 99th percentile for display.
 
 The comparison script uses IUN for the standard time series.
 
