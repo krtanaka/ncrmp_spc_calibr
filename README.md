@@ -31,9 +31,8 @@ If Calibr is not installed, install the upstream package with
 
 The installed Calibr revision `c01a645d1f2b1cd142c079008a71ad9f00d82c56`
 has a GLMM group-name bug: it incorrectly labels group-specific estimates as
-global. For this revision, apply the included patch before running GLMMs.
-The following PowerShell commands install a corrected copy into a separate R
-library without changing a shared installation:
+global. The following PowerShell commands install this revision into a
+separate R library without changing a shared installation:
 
 ```powershell
 $src = Join-Path $env:TEMP ("Calibr-" + [guid]::NewGuid())
@@ -41,9 +40,7 @@ $env:R_LIBS_USER = Join-Path $env:USERPROFILE "R-calibr-fixed"
 New-Item -ItemType Directory -Force $env:R_LIBS_USER | Out-Null
 git clone https://github.com/marcnadon/Calibr.git $src
 git -C $src checkout c01a645d1f2b1cd142c079008a71ad9f00d82c56
-git -C $src apply (Resolve-Path "patches/calibr-glmm-group-names.patch").Path
 R.exe CMD INSTALL --library=$env:R_LIBS_USER $src
-Rscript tests/test_calibr_glmm.R
 ```
 
 GLMM also requires a TMB version compatible with the installed `glmmTMB`;
@@ -110,6 +107,13 @@ and cached locally in `data/.eox_2025_cache/`; precise survey coordinates are
 not sent to the imagery service. If EOX reports that a high-resolution tile is
 unavailable, a lower-resolution tile is used with a warning; other download
 errors or invalid tiles stop the map run.
+The survey map (`map_a`) defaults to island-faceted satellite panels, tightly
+zoomed to positive-observation extents. Each bubble is one calibrated input
+record at its original coordinates, without spatial aggregation or coordinate
+rounding. Color identifies survey method; larger bubbles with white outlines
+show abundance or biomass on one shared size scale, capped at the 99th
+percentile. Zero observations are not plotted; islands without positive
+observations are labeled and use the extent of their surveyed locations.
 The composite map (`map_b`) combines the regional overview with island-detail
 panels, each with its own scale. The overview shows means of positive
 observations in 0.1-degree cells; its legend is separate from the island legend.

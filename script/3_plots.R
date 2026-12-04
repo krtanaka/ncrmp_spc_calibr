@@ -267,6 +267,93 @@ island_satellite <- function(xlim, ylim) {
          recursive = FALSE)
 }
 
+survey_island_map <- function(df, title, subtitle, unit) {
+  methods <- c("BLT", "nSPC", "TOW")
+  surveys <- df %>% filter(method != "nSPC_BLT_TOW")
+  unknown_methods <- setdiff(unique(surveys$method), methods)
+  if (length(unknown_methods)) {
+    stop("Unknown map A survey methods: ", paste(unknown_methods, collapse = ", "),
+         call. = FALSE)
+  }
+  if (!nrow(surveys) || any(!is.finite(surveys$longitude)) ||
+      any(!is.finite(surveys$latitude)) || any(!is.finite(surveys$density)) ||
+      any(surveys$density < 0) || anyNA(surveys$island) ||
+      any(!nzchar(surveys$island))) {
+    stop("Map A requires valid survey coordinates, islands and non-negative densities.",
+         call. = FALSE)
+  }
+  positive <- surveys %>% filter(density > 0)
+  if (!nrow(positive)) {
+    stop("No positive survey observations for map A.", call. = FALSE)
+  }
+  pm <- prep_map_bins(positive)
+  pdat <- pm$dat %>% mutate(method = factor(method, levels = methods))
+  sizes <- setNames(seq(1.8, 6.5, length.out = length(pm$levels)), pm$levels)
+  colours <- c(BLT = "#0072B2", nSPC = "#E69F00", TOW = "#009E73")
+  size_scale <- scale_size_manual(values = sizes, breaks = pm$levels,
+                                  name = unit, limits = pm$levels, drop = FALSE)
+  fill_scale <- scale_fill_manual(values = colours, breaks = methods,
+                                  limits = methods, labels = method_labs[methods],
+                                  name = "Survey method", drop = FALSE)
+  legend_plot <- ggplot(pdat, aes(longitude, latitude, size = density_bin, fill = method)) +
+    geom_point(shape = 21, alpha = 0.85, colour = "white", stroke = 0.5) +
+    size_scale + fill_scale +
+    guides(fill = guide_legend(order = 1, title.position = "top",
+                               override.aes = list(size = 4, alpha = 1, colour = "grey20")),
+           size = guide_legend(order = 2, title.position = "top",
+                               override.aes = list(fill = "grey70", alpha = 1, colour = "grey20"))) +
+    theme_pub + theme(legend.position = "right")
+  legend_table <- ggplotGrob(legend_plot)
+  legend <- legend_table$grobs[[which(legend_table$layout$name == "guide-box-right")]]
+  islands <- sort(unique(surveys$island))
+  panels <- lapply(islands, function(island_name) {
+    island_data <- pdat %>% filter(island == island_name)
+    extent_data <- if (nrow(island_data)) island_data else
+      surveys %>% filter(island == island_name)
+    xr <- range(extent_data$longitude)
+    yr <- range(extent_data$latitude)
+    half_span <- max(max(diff(xr), diff(yr)) / 2 * 1.12, 0.025)
+    xlim <- mean(xr) + c(-1, 1) * half_span
+    ylim <- mean(yr) + c(-1, 1) * half_span
+    panel <- ggplot() + island_satellite(xlim, ylim) +
+      geom_point(data = island_data,
+                 aes(longitude, latitude, size = density_bin, fill = method),
+                 shape = 21, alpha = 0.85, colour = "white", stroke = 0.5) +
+      size_scale + fill_scale +
+      scale_x_continuous(n.breaks = 3, labels = longitude_labels) +
+      coord_equal(xlim = xlim, ylim = ylim, expand = FALSE) +
+      labs(title = island_name, x = NULL, y = NULL) +
+      theme_pub +
+      theme(plot.title = element_text(face = "bold", size = 12, hjust = 0.5),
+            axis.text = element_text(size = 9, colour = "grey30"),
+            axis.text.x = element_text(angle = 30, hjust = 1),
+            panel.grid = element_blank(), legend.position = "none",
+            plot.margin = margin(5, 8, 5, 8))
+    if (!nrow(island_data)) {
+      panel <- panel + annotate("text", x = mean(xr), y = mean(yr),
+                                label = "No positive\nobservations",
+                                colour = "white", size = 3)
+    }
+    panel
+  })
+  (wrap_plots(panels, ncol = min(3, length(islands))) | wrap_elements(full = legend)) +
+    plot_layout(widths = c(5, 1)) +
+    plot_annotation(
+      title = title,
+      subtitle = paste0(subtitle, "\nMaximum observation: ",
+                        scales::number(max(pdat$density), accuracy = 0.1),
+                        "; 99th-percentile display cap: ",
+                        scales::number(pm$cap, accuracy = 0.01)),
+      caption = paste(
+        paste0(nrow(pdat), " unaggregated positive observations at original coordinates; independent island extents; shared size scale."),
+        "BLT and TOW observations standardized to the nSPC reference method; zeros are not plotted.",
+        "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (modified Copernicus Sentinel data 2025).",
+        "Imagery resampled; survey points added. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        sep = "\n"),
+      theme = theme_pub
+    )
+}
+
 for (s in 1:length(species)) {
 
   if (plot_selection == "maps") {
@@ -396,71 +483,17 @@ for (s in 1:length(species)) {
   }
   
   # -----------------------------------------------------------------------
-  # MAP A: survey-specific spatial distributions
+  # MAP A: individual survey observations by island
   # -----------------------------------------------------------------------
   
-  pdat <- df %>%
-    filter(density > 0, method != "nSPC_BLT_TOW") %>%
-    mutate(longitude = round(longitude, 1), latitude = round(latitude, 1)) %>%
-    group_by(method, island, longitude, latitude) %>%
-    summarise(density = mean(density), .groups = "drop")
-  
-  pm <- prep_map_bins(pdat)
-  pdat <- pm$dat
-  lon_range <- range(pdat$longitude, na.rm = TRUE)
-  lat_range <- range(pdat$latitude, na.rm = TRUE)
-  lon_buffer <- diff(lon_range) * 0.06
-  lat_buffer <- diff(lat_range) * 0.08
-  n_methods <- length(unique(pdat$method))
-  wide_region <- diff(lon_range) > 2 * diff(lat_range) && n_methods > 1
-  map_cols <- if (wide_region) 1 else n_methods
-  region_coast <- coast_for_extent(
-    c(lon_range[1] - lon_buffer, lon_range[2] + lon_buffer),
-    c(lat_range[1] - lat_buffer, lat_range[2] + lat_buffer)
+  p <- survey_island_map(
+    df,
+    title = if (species[s] == "APVI") expression(italic(Aprion~virescens)~"(Uku)") else title_text,
+    subtitle = paste0(region_text, " | Individual positive survey observations, ", year_text),
+    unit = unit
   )
-
-  p = ggplot(pdat, aes(longitude, latitude)) +
-    geom_polygon(
-      data = region_coast,
-      aes(x = longitude, y = latitude, group = group, subgroup = subgroup),
-      fill = "grey85", colour = "grey60", linewidth = 0.25,
-      rule = "evenodd", inherit.aes = FALSE
-    ) +
-    geom_point(aes(size = density_bin, fill = density_bin),
-               shape = 21, alpha = 0.85, colour = "grey20", stroke = 0.25) +
-    scale_fill_manual(values = pm$fill_vals, breaks = pm$levels, name = unit, drop = FALSE) +
-    scale_size_manual(values = pm$size_vals, breaks = pm$levels, name = unit, drop = FALSE) +
-    guides(fill = guide_legend(title.position = "top",
-                               override.aes = list(shape = 21, size = unname(pm$size_vals),
-                                                   colour = "grey20", alpha = 0.9)),
-           size = "none") +
-    facet_wrap(~method, ncol = map_cols, labeller = labeller(method = method_labs)) +
-    scale_x_continuous(n.breaks = 3, labels = longitude_labels) +
-    coord_equal(xlim = c(lon_range[1] - lon_buffer, lon_range[2] + lon_buffer),
-                ylim = c(lat_range[1] - lat_buffer, lat_range[2] + lat_buffer),
-                expand = FALSE) +
-    labs(
-      title = title_text,
-      subtitle = paste0(region_text, " | Survey-specific calibrated ", ifelse(var == "abund", "abundance", "biomass"),
-                        ", ", year_text, "\n", max_obs_text(pdat$density)),
-      x = "Longitude",
-      y = "Latitude (degrees)",
-      caption = paste("BLT and TOW observations standardized to the nSPC reference method.",
-                      "Mean values within 0.1° cells; values above the 99th percentile capped for display.",
-                      sep = "\n")
-    ) +
-    theme_pub +
-    theme(legend.position = "right", panel.spacing.x = grid::unit(1.5, "lines"),
-          panel.background = element_rect(fill = "#edf5f7", colour = NA))
-
-  map_ratio <- diff(lon_range) / max(diff(lat_range), 0.1)
-  dims <- if (wide_region) {
-    c(width = 11, height = 9)
-  } else if (map_ratio < 1) {
-    c(width = max(8, min(15, 3.5 + n_methods * 4 * map_ratio)), height = 8)
-  } else {
-    facet_dims(n_methods, n_methods, 4.3, 4.1)
-  }
+  n_islands_a <- length(unique(df$island[df$method != "nSPC_BLT_TOW"]))
+  dims <- c(width = 13, height = 2 + 4 * ceiling(n_islands_a / 3))
   
   ggsave(
     filename = paste0("output/plot/map_a_", species[s], "_", var, "_", region_tag, ".png"),
