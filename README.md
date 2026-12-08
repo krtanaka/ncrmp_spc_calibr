@@ -77,13 +77,29 @@ positive-density coefficient. Calibr rounds GLMM coefficients to two decimal
 places, so a small positive coefficient can appear as zero in the export and
 must not be used as a divisor.
 `2_coefficients.R` summarizes the GLM results and accepts optional species
-codes to limit which coefficient plots are refreshed. `3_plots.R` uses the
+codes from its default list to limit which coefficient plots are refreshed.
+Pass `all` to process every group in the available GLM summaries; groups
+without finite presence and positive-only coefficients are skipped with a
+message. Existing coefficient plots for processed groups are overwritten.
+For step-by-step use in RStudio, open `script/2_coefficients.R` from the
+repository-root project and run its numbered sections in order (Ctrl+Enter
+on a selection, or use the section menu). In section 1, set
+`species_selection <- "all"` (or a vector of codes from the default list)
+and `workers <- 2L`. Leave `species_selection <- NULL` for the default list;
+use `workers <- 1L` for sequential execution.
+Section 5 starts the run. The Console shows a progress bar and saved/skipped
+species counts after each batch of up to `workers` species finishes.
+Inspect `plot_results` in the Environment pane for each species' status and
+output path. This uses base R socket workers, including on Windows, with no
+additional packages. Workers are stopped on completion or error.
+`3_plots.R` uses the
 I-only reference so its calibrated outputs match the calibration coefficients;
 it defaults to abundance/APVI/SAMOA and accepts an optional metric and region:
 
 ```powershell
 Rscript script/1_run_calibr.R APVI
 Rscript script/2_coefficients.R APVI
+Rscript script/2_coefficients.R all
 Rscript script/1_run_calibr.R APVI abund MARIAN GLMM tow
 Rscript script/3_plots.R abund NWHI
 Rscript script/3_plots.R biom NWHI
