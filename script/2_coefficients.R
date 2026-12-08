@@ -7,7 +7,7 @@ library(tidyverse)
 library(patchwork)
 
 # 1. RStudio settings ----
-species_selection <- NULL # NULL: default list; "all": every group; or c("APVI", "CAME")
+species_selection <- "all" # NULL: default list; "all": every group; or c("APVI", "CAME")
 workers <- 8L # Use 1 for sequential execution.
 
 # METHOD: Sampling method used.
