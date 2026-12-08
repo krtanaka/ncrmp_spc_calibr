@@ -2,12 +2,12 @@ library(dplyr)
 library(ggplot2)
 library(patchwork)
 
+source("script/functions.R")
 definitions <- parse("script/3_plots.R")
-required <- c("method_labs", "theme_pub", "prep_map_bins", "facet_dims",
-              "longitude_labels", "coast_by_island")
+required <- c("method_labs", "theme_pub")
 for (expr in definitions) {
-  if (is.call(expr) && identical(expr[[1]], as.name("<-")) && is.symbol(expr[[2]]) &&
-      as.character(expr[[2]]) %in% required) {
+  if (is.call(expr) && identical(expr[[1]], as.name("<-")) &&
+      is.symbol(expr[[2]]) && as.character(expr[[2]]) %in% required) {
     eval(expr)
   }
 }

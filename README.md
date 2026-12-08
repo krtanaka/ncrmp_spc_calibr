@@ -87,15 +87,27 @@ on a selection, or use the section menu). In section 1, set
 `species_selection <- "all"` (or a vector of codes from the default list)
 and `workers <- 2L`. Leave `species_selection <- NULL` for the default list;
 use `workers <- 1L` for sequential execution.
-Section 5 starts the run. The Console shows a progress bar and saved/skipped
+Section 4 starts the run. The Console shows a progress bar and saved/skipped
 species counts after each batch of up to `workers` species finishes.
 Inspect `plot_results` in the Environment pane for each species' status and
 output path. This uses base R socket workers, including on Windows, with no
 additional packages. Workers are stopped on completion or error.
-`3_plots.R` uses the
-I-only reference so its calibrated outputs match the calibration coefficients;
-it starts with abundance/APVI/SAMOA selected. Change those choices in the
-script and rerun data preparation to plot a different species or region.
+In RStudio, run `script/3_prepare_calibrated_data.R` to generate calibrated
+datasets for all species and five regions. Choose abundance or biomass with
+`var`; run it again with the other setting if both are needed. Files are named
+`output/calibr_df/calibr_<species>_<var>_<region>.RData` and matching files
+are replaced. Set `workers <- 1L` for sequential processing. Each parallel
+worker reads input data separately, so increase the worker count cautiously.
+Progress appears in the Console; `batch_results` lists saved and skipped groups,
+reasons for skips, and warnings. Groups without finite belt and tow GLMM
+presence factors and positive density factors are skipped, including those
+whose rounded density factor is zero. Valid global GLMM fallback factors are
+used. Other errors stop the run and workers are closed.
+
+Then open `script/3_plots.R`, choose one `var`, `region`, and `species`,
+and run the script or desired sections. It loads the matching dataset; it
+does not regenerate it. The datasets use the I-only reference to match the
+calibration coefficients. Reusable functions are in `script/functions.R`.
 
 ```powershell
 Rscript script/1_run_calibr.R APVI

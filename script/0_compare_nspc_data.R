@@ -3,7 +3,7 @@
 library(data.table)
 library(ggplot2)
 
-source("script/nspc_summary.R")
+source("script/functions.R", local = TRUE)
 
 regions <- c("MARIAN", "MHI", "NWHI", "PRIAs", "SAMOA")
 versions <- c("Previous (2009-2022)", "Updated (2008-2026; IUN)")

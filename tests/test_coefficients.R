@@ -1,5 +1,6 @@
 test_coefficients <- function() {
-  script <- normalizePath("script/2_coefficients.R", mustWork = TRUE)
+  source_script <- normalizePath("script/2_coefficients.R", mustWork = TRUE)
+  functions_file <- normalizePath("script/functions.R", mustWork = TRUE)
   input <- read.csv("output/spc_belt_abund_MHI_GLM/summary_table.csv")
   input <- input[input$GROUP %in% c("ABAB", "APVI"), ]
   stopifnot(all(c("ABAB", "APVI") %in% input$GROUP))
@@ -11,6 +12,14 @@ test_coefficients <- function() {
   dir.create(file.path(test_dir, "output", "spc_belt_abund_MHI_GLM"),
              recursive = TRUE)
   dir.create(file.path(test_dir, "output", "plot"))
+  dir.create(file.path(test_dir, "script"))
+  script_lines <- readLines(source_script, warn = FALSE)
+  script_lines <- sub("^species_selection <- .*", "species_selection <- NULL",
+                      script_lines)
+  script_lines <- sub("^workers <- .*", "workers <- 2L", script_lines)
+  script <- file.path(test_dir, "script", "2_coefficients.R")
+  writeLines(script_lines, script)
+  stopifnot(file.copy(functions_file, file.path(test_dir, "script", "functions.R")))
   write.csv(input, file.path(test_dir, "output", "spc_belt_abund_MHI_GLM",
                              "summary_table.csv"), row.names = FALSE)
   old_dir <- getwd()

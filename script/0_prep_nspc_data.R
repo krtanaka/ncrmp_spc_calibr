@@ -9,21 +9,7 @@
 # ==============================================================================
 
 library(data.table)
-
-check_rows <- function(dat, invalid, label) {
-  if (any(invalid)) {
-    stop(label, ": ", sum(invalid), " invalid rows; example SITEVISITID(s): ",
-         paste(head(unique(dat$SITEVISITID[invalid]), 5), collapse = ", "),
-         call. = FALSE)
-  }
-}
-
-preserve_factor <- function(values, reference) {
-  values <- as.character(values)
-  new_levels <- sort(setdiff(unique(values[!is.na(values)]), levels(reference)))
-  factor(values, levels = c(levels(reference), new_levels),
-         ordered = is.ordered(reference))
-}
+source("script/functions.R", local = TRUE)
 
 cat("=== Starting nSPC Data Prep (2009-2024) ===\n")
 warning("Historical normalization is unresolved. Outputs are provisional; ",
