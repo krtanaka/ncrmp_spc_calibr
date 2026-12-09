@@ -8,8 +8,8 @@ library(tidyverse)
 library(patchwork)
 
 source("script/functions.R", local = TRUE)
-species_selection <- "all" # NULL: default list; "all": every group; or c("APVI", "CAME")
-workers <- 8L # Use 1 for sequential execution.
+species_selection <- NULL # NULL: default list; "all": every group; or c("APVI", "CAME")
+workers <- 1L # Use 1 for sequential execution.
 
 # METHOD: Sampling method used.
 

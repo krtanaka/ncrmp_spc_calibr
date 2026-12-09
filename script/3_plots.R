@@ -33,20 +33,27 @@ if (!file.exists(data_path)) {
   stop("Missing calibrated data: ", data_path,
        ". Run 3_prepare_calibrated_data.R first.", call. = FALSE)
 }
+
 data_env <- new.env(parent = emptyenv())
+
 loaded <- load(data_path, envir = data_env)
+
 if (!"df" %in% loaded || !is.data.frame(data_env$df)) {
   stop("Calibrated data must contain a data frame named df: ", data_path,
        call. = FALSE)
 }
+
 df <- data_env$df
+
 required <- c("island", "depth", "method", "date_", "latitude", "longitude",
               "species", "density", "presence", "region", "year")
+
 if (!all(required %in% names(df)) || !nrow(df) ||
     anyNA(df$species) || anyNA(df$region) ||
     any(df$species != species) || any(df$region != region)) {
   stop("Invalid or mismatched calibrated data: ", data_path, call. = FALSE)
 }
+
 region_tag <- region
 
 # 4. Set up plots ---------------------------------------------------------
@@ -88,9 +95,11 @@ theme_pub <- theme_minimal(base_size = 12) +
   )
 
 coast_path <- "data/ne_10m_land.zip"
+
 if (!file.exists(coast_path)) {
   stop("Missing Natural Earth coastline data: ", coast_path, call. = FALSE)
 }
+
 coast <- sf::st_geometry(sf::st_read(
   paste0("/vsizip/", normalizePath(coast_path, winslash = "/", mustWork = TRUE),
          "/ne_10m_land.shp"), quiet = TRUE
@@ -98,6 +107,7 @@ coast <- sf::st_geometry(sf::st_read(
 
 if (var == "abund") unit <- expression("Individuals (n) per 100" ~ m^2)
 if (var == "biom") unit <- expression("Biomass (g) per 100" ~ m^2)
+
 title_text <- if (species %in% names(taxa_labs)) taxa_labs[[species]] else species
 region_text <- unname(region_labs[region])
 year_text <- paste0(min(df$year, na.rm = TRUE), "\u2013", max(df$year, na.rm = TRUE))
