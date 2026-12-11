@@ -7,6 +7,16 @@
 # results <- run_calibr(SET,std_method="nSPC",stat_model="GLM")
 # export_results(results)
 
+local({
+  user_profile <- Sys.getenv("USERPROFILE", unset = "")
+  if (nzchar(user_profile)) {
+    calibr_library <- file.path(user_profile, "R-calibr-fixed")
+    if (dir.exists(calibr_library)) {
+      .libPaths(c(calibr_library, .libPaths()))
+    }
+  }
+})
+
 require(data.table) 
 require(Calibr)
 library(dplyr)

@@ -31,8 +31,9 @@ If Calibr is not installed, install the upstream package with
 
 The installed Calibr revision `c01a645d1f2b1cd142c079008a71ad9f00d82c56`
 has a GLMM group-name bug: it incorrectly labels group-specific estimates as
-global. The following PowerShell commands install this revision into a
-separate R library without changing a shared installation:
+global. Run the following PowerShell commands from the project root to apply
+the included fix and install this revision into a separate R library without
+changing a shared installation:
 
 ```powershell
 $src = Join-Path $env:TEMP ("Calibr-" + [guid]::NewGuid())
@@ -40,12 +41,28 @@ $env:R_LIBS_USER = Join-Path $env:USERPROFILE "R-calibr-fixed"
 New-Item -ItemType Directory -Force $env:R_LIBS_USER | Out-Null
 git clone https://github.com/marcnadon/Calibr.git $src
 git -C $src checkout c01a645d1f2b1cd142c079008a71ad9f00d82c56
+git -C $src apply (Join-Path $PWD "script\calibr_glmm_group_names.patch")
 R.exe CMD INSTALL --library=$env:R_LIBS_USER $src
 ```
 
 GLMM also requires a TMB version compatible with the installed `glmmTMB`;
-resolve any package version-mismatch warning before running. The patched
-Calibr library must be on `.libPaths()` for every calibration invocation.
+resolve any package version-mismatch warning before running. On Windows,
+`1_run_calibr.R` adds the separate `R-calibr-fixed` library above to
+`.libPaths()` when that directory exists. Install compatible Windows binaries
+of `TMB` and `glmmTMB` into that library together:
+
+```r
+calibr_library <- file.path(Sys.getenv("USERPROFILE"), "R-calibr-fixed")
+dir.create(calibr_library, showWarnings = FALSE, recursive = TRUE)
+install.packages(c("TMB", "glmmTMB"), lib = calibr_library,
+                 repos = "https://cloud.r-project.org", type = "win.binary")
+```
+
+Restart R before running the calibration script if either package was already
+loaded. To use the library interactively, run
+`.libPaths(c(file.path(Sys.getenv("USERPROFILE"), "R-calibr-fixed"), .libPaths()))`
+before loading either package. The patched Calibr library must be on
+`.libPaths()` for every calibration invocation.
 Existing GLMM exports created with the affected revision should be rerun.
 
 Run scripts from the repository root in this order:

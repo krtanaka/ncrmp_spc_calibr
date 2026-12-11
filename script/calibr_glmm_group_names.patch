@@ -1,0 +1,15 @@
+diff --git a/R/gcf_glmm.R b/R/gcf_glmm.R
+--- a/R/gcf_glmm.R
++++ b/R/gcf_glmm.R
+@@ -133,9 +133,9 @@ gcf_glmm <- function(ORIG, std_method, min_obs = 10, n_sample = 5){
+   Final.pos  <- (Results.pos[odd_rows,1:n_sample]-Results.pos[even_rows,1:n_sample])/2
+ 
+   row.names(Final.pres)[1] <- "Global"
+-  row.names(Final.pres)[2:(num_species+1)] <- gsub(paste0(":1_",std_method),"",row.names(Final.pres)[2:(num_species+1)])
++  row.names(Final.pres)[2:(num_species+1)] <- gsub(paste0(":",std_method),"",row.names(Final.pres)[2:(num_species+1)],fixed=TRUE)
+   row.names(Final.pos)[1] <- "Global"
+-  row.names(Final.pos)[2:(num_species+1)] <- gsub(paste0(":1_",std_method),"",row.names(Final.pos)[2:(num_species+1)])
++  row.names(Final.pos)[2:(num_species+1)] <- gsub(paste0(":",std_method),"",row.names(Final.pos)[2:(num_species+1)],fixed=TRUE)
+ 
+   # Sum global and species-specific effects
+   for(i in 2:(num_species+1)){
