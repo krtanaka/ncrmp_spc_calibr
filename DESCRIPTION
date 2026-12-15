@@ -1,0 +1,24 @@
+Package: spccalibration
+Type: Project
+Title: SPC Calibration Workflow
+Version: 0.1.0
+Imports:
+    arrow,
+    boot,
+    Calibr,
+    colorRamps,
+    data.table,
+    dplyr,
+    ggplot2,
+    glmmTMB,
+    lubridate,
+    patchwork,
+    pbapply,
+    readr,
+    renv,
+    scales,
+    sf,
+    tidyr,
+    tidyverse,
+    TMB,
+    viridisLite

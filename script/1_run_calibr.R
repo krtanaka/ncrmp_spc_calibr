@@ -7,25 +7,43 @@
 # results <- run_calibr(SET,std_method="nSPC",stat_model="GLM")
 # export_results(results)
 
-local({
-  user_profile <- Sys.getenv("USERPROFILE", unset = "")
-  if (nzchar(user_profile)) {
-    calibr_library <- file.path(user_profile, "R-calibr-fixed")
-    if (dir.exists(calibr_library)) {
-      .libPaths(c(calibr_library, .libPaths()))
-    }
+if (!nzchar(Sys.getenv("RENV_PROJECT"))) {
+  stop("Start R from the project root with renv enabled; see README setup.",
+       call. = FALSE)
+}
+lock <- renv::lockfile_read("renv.lock")
+if (as.character(getRversion()) != lock$R$Version) {
+  stop("This workflow requires R ", lock$R$Version, "; see README setup.",
+       call. = FALSE)
+}
+invisible(withCallingHandlers(loadNamespace("glmmTMB"), warning = function(w) {
+  if (grepl("version mismatch", conditionMessage(w), ignore.case = TRUE)) {
+    stop("TMB/glmmTMB version mismatch: ", conditionMessage(w), call. = FALSE)
   }
-})
-
-require(data.table) 
-require(Calibr)
+}))
+for (package in c("Calibr", "TMB", "glmmTMB", "arrow", "data.table",
+                  "dplyr", "tidyr", "ggplot2")) {
+  if (!requireNamespace(package, quietly = TRUE) ||
+      as.character(packageVersion(package)) != lock$Packages[[package]]$Version) {
+    stop("Missing or different locked package version: ", package,
+         "; see README setup.", call. = FALSE)
+  }
+}
+library(data.table)
+library(Calibr)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
 
-rm(list = ls())
-
 source("script/functions.R", local = TRUE)
+source("script/calibration_run_support.R", local = TRUE)
+
+worker_setting <- Sys.getenv("CALIBR_WORKERS", "2")
+if (!grepl("^[1-9][0-9]*$", worker_setting)) {
+  stop("CALIBR_WORKERS must be a positive whole number.", call. = FALSE)
+}
+calibr_workers <- suppressWarnings(as.integer(worker_setting))
+if (is.na(calibr_workers)) stop("CALIBR_WORKERS is too large.", call. = FALSE)
 
 calibr_args <- commandArgs(trailingOnly = TRUE)
 if (length(calibr_args) > 5L) {

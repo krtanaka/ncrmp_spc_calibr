@@ -7,19 +7,31 @@ library(dplyr)
 library(boot)
 source("script/functions.R", local = TRUE)
 
-# Choose abundance or biomass, and the number of parallel workers.
-var <- "abund"  # "abund" or "biom"
-workers <- 10L  # Use 1 for sequential processing.
+# Choose measurements and the number of parallel workers.
+variables <- c("abund", "biom")
+workers <- 2L  # Use 1 for sequential processing.
+output_root <- Sys.getenv("CALIBR_OUTPUT_DIR", unset = "output")
 
 # Run all regions. Progress and skipped species appear in the Console.
 if (!exists(".data_job", inherits = FALSE)) {
   regions <- c("MHI", "SAMOA", "MARIAN", "NWHI", "PRIAs")
   batch_results <- list()
-  for (region in regions) {
-    message("\nRegion: ", region)
-    batch_results[[region]] <- run_all_species_data(var, region, workers)
+  for (var in variables) {
+    for (region in regions) {
+      message("\n", var, " - ", region)
+      result <- run_all_species_data(var, region, workers, output_root)
+      report_path <- file.path(output_root,
+                               paste0("data_preparation_", var, "_", region, ".csv"))
+      write.csv(result, report_path, row.names = FALSE)
+      stale <- result$species[result$stale_output]
+      if (length(stale)) {
+        warning("Skipped species retain older datasets: ",
+                paste(stale, collapse = ", "), call. = FALSE)
+      }
+      batch_results[[paste(var, region, sep = "_")]] <- result
+    }
   }
-  batch_results <- bind_rows(batch_results, .id = "region")
+  batch_results <- bind_rows(batch_results, .id = "dataset")
   print(table(batch_results$status))
 }
 
@@ -29,19 +41,11 @@ if (exists(".data_job", inherits = FALSE)) {
   region <- .data_job$region
   species <- .data_job$species
   region_tag <- region
-  calibr_belt = read_csv(paste0("output/spc_belt_", var, "_", region, "_GLMM/summary_table.csv")) %>%
-    filter(GROUP == species) %>%
-    filter(METHOD != "1_nSPC")
-
-  calibr_tow = read_csv(paste0("output/spc_tow_", var, "_", region, "_GLMM/summary_table.csv")) %>%
-    filter(GROUP == species) %>%
-    filter(METHOD != "1_nSPC")
-
-  calibr_tow_pres = calibr_tow$PRES.GCF
-  calibr_belt_pres = calibr_belt$PRES.GCF
-
-  calibr_tow_pos = calibr_tow$POS.GCF
-  calibr_belt_pos = calibr_belt$POS.GCF
+  calibration_factors <- .data_job$factors
+  calibr_belt_pres <- calibration_factors$belt$PRES.GCF
+  calibr_tow_pres <- calibration_factors$tow$PRES.GCF
+  calibr_belt_pos <- calibration_factors$belt$POS.GCF
+  calibr_tow_pos <- calibration_factors$tow$POS.GCF
 
   # Prepare belt transect observations.
   belt_data <- readRDS(paste0("data/belt.site.", var, ".size.20002009.", region, ".rds"))
@@ -124,5 +128,7 @@ if (exists(".data_job", inherits = FALSE)) {
            longitude = ifelse(longitude < 0, longitude + 360, longitude),
            density = density * 100)
 
-  save(df, file = paste0("output/calibr_df/calibr_", species, "_", var, "_", region_tag, ".RData"))
+  output_file <- file.path(.data_job$output_root, "calibr_df",
+                           paste0("calibr_", species, "_", var, "_", region_tag, ".RData"))
+  save(df, calibration_factors, file = output_file)
 }

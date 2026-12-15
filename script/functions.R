@@ -110,7 +110,8 @@ preserve_factor <- function(values, reference) {
          ordered = is.ordered(reference))
 }
 
-spc_calibr = function(var, region, model, groups = calibr_groups) {
+spc_calibr = function(var, region, model, groups = calibr_groups,
+                      prepare_only = FALSE) {
   if (!var %in% c("abund", "biom")) stop("Unsupported metric: ", var)
   if (!region %in% c("MHI", "MARIAN", "NWHI", "PRIAs", "SAMOA")) {
     stop("Unsupported region: ", region)
@@ -132,7 +133,7 @@ spc_calibr = function(var, region, model, groups = calibr_groups) {
       PRESENCE = PRESENCE/n.transect,
     ) %>%
     ungroup() %>%
-    select(DATE_, LATITUDE, LONGITUDE, BLOCK, GROUP, METHOD, DENSITY, PRESENCE)
+    select(DATE_, LATITUDE, LONGITUDE, ISLAND, BLOCK, GROUP, METHOD, DENSITY, PRESENCE)
 
   # towed diver data
   tow = readRDS(paste0("data/tow.segment.", var, ".size.20002017.", region, ".rds")) %>%
@@ -159,7 +160,7 @@ spc_calibr = function(var, region, model, groups = calibr_groups) {
       DENSITY = DENSITY/unique_segment_count,
       PRESENCE = PRESENCE/unique_segment_count) %>%
     ungroup() %>%
-    select(DATE_, LATITUDE, LONGITUDE, BLOCK, GROUP, METHOD, DENSITY, PRESENCE)
+    select(DATE_, LATITUDE, LONGITUDE, ISLAND, BLOCK, GROUP, METHOD, DENSITY, PRESENCE)
 
   # Use the I-only summary because it is the calibration reference dataset.
   spc_density <- if (var == "abund") "DENSITY_M2" else "BIOMASS_G_M2"
@@ -170,7 +171,7 @@ spc_calibr = function(var, region, model, groups = calibr_groups) {
                 spc_density)
   ) %>%
     transmute(
-      DATE_, LATITUDE, LONGITUDE,
+      DATE_, LATITUDE, LONGITUDE, ISLAND,
       BLOCK = paste(ISLAND, DEPTH_BIN, REEF_ZONE, sep = "."),
       GROUP = FISH_GROUP, METHOD,
       DENSITY = .data[[spc_density]],
@@ -182,6 +183,7 @@ spc_calibr = function(var, region, model, groups = calibr_groups) {
     calibr <- paste0("spc_", method_filter)
   }
 
+  prepared <- list()
   for (c in 1:length(calibr)) {
 
     # c = 2
@@ -197,6 +199,13 @@ spc_calibr = function(var, region, model, groups = calibr_groups) {
       }
     }
 
+    if (prepare_only) {
+      island <- trimws(as.character(set$ISLAND))
+      if (anyNA(island) || any(!nzchar(island)) || anyNA(set$DATE_)) {
+        stop("Cannot assign holdout units: island or date is missing.", call. = FALSE)
+      }
+      holdout <- paste(island, as.Date(set$DATE_), sep = "|")
+    }
     set$REP <- sprintf("%04d", as.numeric(factor(paste(set$LATITUDE, set$LONGITUDE, set$DATE_, sep = "_"))))
     set$REP = as.integer(set$REP)
     set = set[,c("BLOCK", "REP", "GROUP", "METHOD", "DENSITY", "PRESENCE")]
@@ -204,7 +213,23 @@ spc_calibr = function(var, region, model, groups = calibr_groups) {
     set$DENSITY = as.numeric(set$DENSITY)
     set$PRESENCE = as.numeric(set$PRESENCE)
 
-    results <- run_calibr(set, std_method = "nSPC", stat_model = model)
+    if (prepare_only) {
+      set$HOLDOUT <- holdout
+      prepared[[calibr[c]]] <- set
+      next
+    }
+
+    warnings <- character()
+    if (exists("calibr_workers", inherits = TRUE)) {
+      seed <- calibration_seed(var, region, model, calibr[c])
+      set.seed(seed)
+      results <- withCallingHandlers(
+        run_calibr_bounded(set, model, calibr_workers),
+        warning = function(w) warnings <<- c(warnings, conditionMessage(w))
+      )
+    } else {
+      results <- run_calibr(set, std_method = "nSPC", stat_model = model)
+    }
 
     outdir <- file.path(output_root, paste0(calibr[c], "_", var, "_", region, "_", model))
     if (!file.exists(outdir)) dir.create(outdir)
@@ -274,8 +299,17 @@ spc_calibr = function(var, region, model, groups = calibr_groups) {
       })
     }
 
+    if (exists("calibr_workers", inherits = TRUE)) {
+      provenance <- calibration_provenance(var, region, model, calibr[c], seed,
+                                           calibr_workers, warnings, groups)
+      provenance_path <- if (is.null(groups)) "run_provenance.rds" else
+        paste0("run_provenance_", paste(groups, collapse = "_"), ".rds")
+      saveRDS(provenance, file.path(outdir, provenance_path))
+    }
+
   }
 
+  if (prepare_only) return(prepared)
 }
 
 run_calibration <- function(var, region, model) {
@@ -427,7 +461,7 @@ prep_map_bins <- function(pdat) {
   list(
     dat = pdat,
     levels = lv,
-    fill_vals = setNames(viridis::magma(length(lv), direction = -1), lv),
+    fill_vals = setNames(viridisLite::magma(length(lv), direction = -1), lv),
     size_vals = setNames(seq(2.2, 9.2, length.out = length(lv)), lv),
     cap = cap
   )
@@ -496,6 +530,22 @@ coast_by_island <- function(data) {
   bind_rows(pieces)
 }
 
+calibration_input_fingerprints <- function(var, region) {
+  paths <- c(
+    file.path("data", paste0("belt.site.", var, ".size.20002009.", region, ".rds")),
+    file.path("data", paste0("tow.segment.", var, ".size.20002017.", region, ".rds")),
+    file.path("data", "tanaka_2026", "site_summary_SPECIES_I.parquet"),
+    file.path("script", "functions.R"),
+    file.path("script", "calibration_model_selection.R")
+  )
+  missing <- paths[!file.exists(paths)]
+  if (length(missing)) {
+    stop("Missing calibration comparison input: ", paste(missing, collapse = ", "),
+         call. = FALSE)
+  }
+  tools::md5sum(paths)
+}
+
 run_species_data_job <- function(job) {
   env <- new.env(parent = globalenv())
   env$.data_job <- job
@@ -515,10 +565,35 @@ run_species_data_job <- function(job) {
     }
   )
   data.frame(species = job$species, status = "saved", reason = "",
+             belt_source = job$factors$belt$GCF.SOURCE,
+             tow_source = job$factors$tow$GCF.SOURCE,
              warnings = paste(unique(warnings), collapse = "\n"))
 }
 
-run_all_species_data <- function(var, region, workers = 2L) {
+calibr_glmm_factor <- function(summary, group, method) {
+  rows <- summary[summary$GROUP == group, , drop = FALSE]
+  if (!nrow(rows)) return(list(factor = NULL, reason = "factor missing"))
+  methods <- c("1_nSPC", if (method == "belt") "2_BLT" else "2_TOW")
+  if (any(!rows$METHOD %in% methods) || anyDuplicated(rows$METHOD)) {
+    return(list(factor = NULL, reason = "unexpected or duplicate method rows"))
+  }
+  fields <- c("PRES.GCF", "POS.GCF", "GCF.SOURCE")
+  if (nrow(rows) > 1L &&
+      any(vapply(rows[fields], function(x) length(unique(x)) != 1L, logical(1)))) {
+    return(list(factor = NULL, reason = "conflicting factors"))
+  }
+  factor <- rows[1L, fields, drop = FALSE]
+  if (!is.numeric(factor$PRES.GCF) || !is.numeric(factor$POS.GCF) ||
+      !is.finite(factor$PRES.GCF) || !is.finite(factor$POS.GCF) ||
+      factor$POS.GCF <= 0 || is.na(factor$GCF.SOURCE) ||
+      !nzchar(factor$GCF.SOURCE)) {
+    return(list(factor = NULL, reason = "factor missing or invalid"))
+  }
+  list(factor = factor, reason = "")
+}
+
+run_all_species_data <- function(var, region, workers = 2L,
+                                 output_root = "output") {
   if (length(var) != 1L || is.na(var) || !var %in% c("abund", "biom")) {
     stop("Choose 'abund' or 'biom' for var.", call. = FALSE)
   }
@@ -531,39 +606,44 @@ run_all_species_data <- function(var, region, workers = 2L) {
     stop("workers must be a positive whole number.", call. = FALSE)
   }
   script <- normalizePath("script/3_prepare_calibrated_data.R", mustWork = TRUE)
-  if (!dir.exists("output/calibr_df")) {
-    stop("Missing output directory: output/calibr_df", call. = FALSE)
+  data_dir <- file.path(output_root, "calibr_df")
+  if (!dir.exists(data_dir) && !dir.create(data_dir, recursive = TRUE)) {
+    stop("Cannot create output directory: ", data_dir, call. = FALSE)
   }
   summaries <- lapply(c("belt", "tow"), function(method) {
-    path <- file.path("output", paste0("spc_", method, "_", var, "_",
-                                       region, "_GLMM"), "summary_table.csv")
+    directory <- file.path(output_root, paste0("spc_", method, "_", var, "_",
+                                               region, "_GLMM"))
+    path <- file.path(directory, "summary_table.csv")
     data <- read.csv(path, stringsAsFactors = FALSE)
-    if (!all(c("GROUP", "METHOD", "PRES.GCF", "POS.GCF") %in% names(data))) {
+    if (!all(c("GROUP", "METHOD", "PRES.GCF", "POS.GCF", "GCF.SOURCE") %in%
+             names(data))) {
       stop("Missing GLMM summary columns in ", path, call. = FALSE)
     }
-    data
+    inventory <- readRDS(file.path(directory, "reeffish_grouped.Rds"))
+    if (!is.list(inventory) || is.null(names(inventory))) {
+      stop("Invalid group inventory in ", directory, call. = FALSE)
+    }
+    list(data = data, species = union(as.character(data$GROUP), names(inventory)))
   })
   names(summaries) <- c("belt", "tow")
-  species <- sort(unique(unlist(lapply(summaries, function(data) data$GROUP))))
+  species <- sort(unique(unlist(lapply(summaries, function(x) x$species))))
   if (!length(species) || anyNA(species) ||
       any(!grepl("^[A-Za-z0-9_]+$", species))) {
     stop("Invalid or missing group names in GLMM summaries.", call. = FALSE)
   }
   jobs <- lapply(species, function(group) {
     reasons <- character()
+    factors <- list()
     for (method in names(summaries)) {
-      data <- summaries[[method]]
-      rows <- data[data$GROUP == group & data$METHOD != "1_nSPC", , drop = FALSE]
-      if (nrow(rows) > 1L) {
-        stop("Multiple ", method, " GLMM rows for ", group, call. = FALSE)
-      }
-      if (!nrow(rows) || !is.numeric(rows$PRES.GCF) ||
-          !is.numeric(rows$POS.GCF) || !is.finite(rows$PRES.GCF) ||
-          !is.finite(rows$POS.GCF) || rows$POS.GCF <= 0) {
-        reasons <- c(reasons, paste0(method, " factor missing or invalid"))
+      result <- calibr_glmm_factor(summaries[[method]]$data, group, method)
+      if (nzchar(result$reason)) {
+        reasons <- c(reasons, paste(method, result$reason))
+      } else {
+        factors[[method]] <- result$factor
       }
     }
     list(species = group, var = var, region = region, script = script,
+         factors = factors, output_root = output_root,
          reason = paste(reasons, collapse = "; "))
   })
   workers <- as.integer(min(workers, length(jobs)))
@@ -582,6 +662,10 @@ run_all_species_data <- function(var, region, workers = 2L) {
     ready <- which(vapply(batch, function(job) !nzchar(job$reason), logical(1)))
     batch_results <- lapply(batch, function(job) {
       data.frame(species = job$species, status = "skipped", reason = job$reason,
+                 belt_source = if (is.null(job$factors$belt)) NA_character_ else
+                   job$factors$belt$GCF.SOURCE,
+                 tow_source = if (is.null(job$factors$tow)) NA_character_ else
+                   job$factors$tow$GCF.SOURCE,
                  warnings = "")
     })
     if (length(ready)) {
@@ -604,5 +688,10 @@ run_all_species_data <- function(var, region, workers = 2L) {
     setTxtProgressBar(progress, max(indices))
     flush.console()
   }
-  do.call(rbind, results)
+  result <- do.call(rbind, results)
+  result$stale_output <- result$status == "skipped" & file.exists(
+    file.path(data_dir,
+              paste0("calibr_", result$species, "_", var, "_", region, ".RData"))
+  )
+  result
 }

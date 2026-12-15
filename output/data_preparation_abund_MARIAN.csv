@@ -1,0 +1,497 @@
+"species","status","reason","belt_source","tow_source","warnings","stale_output"
+"ABHI","saved","","Global","Global","",FALSE
+"ABSO","saved","","Global","Global","",FALSE
+"ABSP","saved","","Global","Global","",FALSE
+"ABSX","saved","","Global","Global","",FALSE
+"ABVA","saved","","Global","Global","",FALSE
+"ACAC","saved","","Global","Global","",FALSE
+"ACBL","saved","","Group-specific","Global","",FALSE
+"ACDU","saved","","Group-specific","Global","",FALSE
+"ACGU","saved","","Global","Global","",FALSE
+"ACLE","saved","","Group-specific","Global","",FALSE
+"ACLI","saved","","Group-specific","Global","",FALSE
+"ACMA","saved","","Global","Global","",FALSE
+"ACMT","saved","","Global","Global","",FALSE
+"ACNC","saved","","Group-specific","Global","",FALSE
+"ACNF","saved","","Group-specific","Global","",FALSE
+"ACNI","saved","","Group-specific","Global","",FALSE
+"ACNR","saved","","Group-specific","Global","",FALSE
+"ACNU","saved","","Global","Global","",FALSE
+"ACOL","saved","","Group-specific","Global","",FALSE
+"ACPY","saved","","Group-specific","Global","",FALSE
+"ACSO","skipped","belt factor missing",NA,"Global","",FALSE
+"ACSP","saved","","Global","Global","",FALSE
+"ACTH","saved","","Group-specific","Global","",FALSE
+"ACTR","saved","","Group-specific","Global","",FALSE
+"ACXA","saved","","Group-specific","Global","",FALSE
+"AEOC","saved","","Global","Group-specific","",FALSE
+"AERO","saved","","Global","Global","",FALSE
+"ALCI","skipped","belt factor missing",NA,"Global","",FALSE
+"ALSC","saved","","Global","Group-specific","",FALSE
+"AMBI","saved","","Global","Global","",FALSE
+"AMCH","saved","","Global","Global","",FALSE
+"AMCL","saved","","Global","Global","",FALSE
+"AMCU","saved","","Global","Global","",FALSE
+"AMME","saved","","Global","Global","",FALSE
+"AMPE","saved","","Global","Global","",FALSE
+"AMSC","saved","","Global","Global","",FALSE
+"ANCA","saved","","Group-specific","Global","",FALSE
+"ANME","saved","","Global","Global","",FALSE
+"ANMG","saved","","Global","Global","",FALSE
+"ANSP","saved","","Global","Global","",FALSE
+"ANTH","saved","","Global","Global","",FALSE
+"ANTW","saved","","Global","Global","",FALSE
+"APFU","saved","","Group-specific","Group-specific","",FALSE
+"APSP","saved","","Global","Global","",FALSE
+"APTR","saved","","Group-specific","Global","",FALSE
+"APVI","saved","","Group-specific","Group-specific","",FALSE
+"ARBI","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"ARHI","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"ARME","saved","","Group-specific","Global","",FALSE
+"ARNI","saved","","Group-specific","Global","",FALSE
+"ARST","skipped","belt factor missing",NA,"Group-specific","",FALSE
+"AUCH","saved","","Group-specific","Group-specific","",FALSE
+"BACO","saved","","Group-specific","Global","",FALSE
+"BARR","skipped","belt factor missing",NA,"Global","",FALSE
+"BASP","skipped","tow factor missing","Global",NA,"",FALSE
+"BAUN","saved","","Group-specific","Global","",FALSE
+"BAVI","saved","","Group-specific","Group-specific","",FALSE
+"BECH","saved","","Global","Global","",FALSE
+"BIGE","saved","","Global","Global","",FALSE
+"BOAN","saved","","Global","Global","",FALSE
+"BOAX","saved","","Group-specific","Global","",FALSE
+"BOBI","saved","","Global","Global","",FALSE
+"BOLO","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"BOMU","skipped","belt factor missing",NA,"Global","",FALSE
+"BUTT","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"CAAB","saved","","Group-specific","Group-specific","",FALSE
+"CAAM","saved","","Global","Global","",FALSE
+"CABE","saved","","Global","Global","",FALSE
+"CACA","saved","","Group-specific","Global","",FALSE
+"CACE","saved","","Global","Global","",FALSE
+"CACO","saved","","Global","Global","",FALSE
+"CADU","saved","","Group-specific","Global","",FALSE
+"CAEP","saved","","Global","Global","",FALSE
+"CAFE","saved","","Global","Global","",FALSE
+"CAGA","saved","","Global","Global","",FALSE
+"CAIG","saved","","Global","Group-specific","",FALSE
+"CAJA","saved","","Global","Global","",FALSE
+"CAJN","saved","","Global","Global","",FALSE
+"CALN","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"CALU","saved","","Group-specific","Group-specific","",FALSE
+"CAME","saved","","Group-specific","Group-specific","",FALSE
+"CAML","saved","","Global","Group-specific","",FALSE
+"CAOR","saved","","Group-specific","Group-specific","",FALSE
+"CAPA","saved","","Global","Global","",FALSE
+"CAPP","saved","","Global","Global","",FALSE
+"CARD","saved","","Global","Global","",FALSE
+"CASE","saved","","Group-specific","Group-specific","",FALSE
+"CASO","saved","","Global","Global","",FALSE
+"CASP","saved","","Global","Global","",FALSE
+"CATE","saved","","Group-specific","Global","",FALSE
+"CAVA","saved","","Global","Global","",FALSE
+"CEAR","saved","","Group-specific","Group-specific","",FALSE
+"CEBI","saved","","Global","Global","",FALSE
+"CEFI","saved","","Global","Global","",FALSE
+"CEFL","saved","","Global","Global","",FALSE
+"CEFV","saved","","Global","Global","",FALSE
+"CEHE","saved","","Global","Global","",FALSE
+"CELE","saved","","Group-specific","Global","",FALSE
+"CELO","saved","","Global","Global","",FALSE
+"CEMI","saved","","Global","Global","",FALSE
+"CEOC","saved","","Global","Global","",FALSE
+"CESH","saved","","Global","Global","",FALSE
+"CESO","saved","","Global","Global","",FALSE
+"CESP","saved","","Global","Global","",FALSE
+"CESX","saved","","Group-specific","Global","",FALSE
+"CEUR","saved","","Group-specific","Global","",FALSE
+"CEVR","saved","","Global","Global","",FALSE
+"CHAC","saved","","Global","Global","",FALSE
+"CHAL","saved","","Global","Global","",FALSE
+"CHAM","saved","","Global","Global","",FALSE
+"CHAP","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"CHAR","saved","","Global","Global","",FALSE
+"CHAU","saved","","Global","Global","",FALSE
+"CHBE","saved","","Global","Global","",FALSE
+"CHBI","saved","","Global","Global","",FALSE
+"CHBR","saved","","Global","Global","",FALSE
+"CHCH","skipped","belt factor missing",NA,"Global","",FALSE
+"CHCI","saved","","Global","Global","",FALSE
+"CHCL","saved","","Global","Global","",FALSE
+"CHEI","saved","","Global","Global","",FALSE
+"CHEP","saved","","Global","Global","",FALSE
+"CHFA","saved","","Group-specific","Global","",FALSE
+"CHFL","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"CHFN","saved","","Group-specific","Global","",FALSE
+"CHGL","saved","","Global","Global","",FALSE
+"CHIN","saved","","Global","Global","",FALSE
+"CHKL","saved","","Global","Global","",FALSE
+"CHLI","saved","","Global","Global","",FALSE
+"CHLT","saved","","Global","Global","",FALSE
+"CHLU","saved","","Global","Global","",FALSE
+"CHMA","saved","","Global","Global","",FALSE
+"CHMC","saved","","Group-specific","Group-specific","",FALSE
+"CHMD","saved","","Global","Global","",FALSE
+"CHME","saved","","Global","Global","",FALSE
+"CHML","saved","","Global","Global","",FALSE
+"CHMR","saved","","Global","Global","",FALSE
+"CHOR","saved","","Global","Global","",FALSE
+"CHOX","saved","","Global","Global","",FALSE
+"CHPA","saved","","Global","Global","",FALSE
+"CHPU","saved","","Global","Global","",FALSE
+"CHPW","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"CHQN","saved","","Global","Global","",FALSE
+"CHQU","saved","","Global","Global","",FALSE
+"CHRE","saved","","Global","Global","",FALSE
+"CHRU","saved","","Global","Global","",FALSE
+"CHSE","saved","","Global","Global","",FALSE
+"CHSL","saved","","Group-specific","Global","",FALSE
+"CHTE","saved","","Global","Global","",FALSE
+"CHTL","saved","","Group-specific","Global","",FALSE
+"CHTR","saved","","Global","Global","",FALSE
+"CHTY","saved","","Global","Global","",FALSE
+"CHUB","saved","","Group-specific","Global","",FALSE
+"CHUD","saved","","Group-specific","Group-specific","",FALSE
+"CHUL","saved","","Global","Global","",FALSE
+"CHUN","saved","","Global","Global","",FALSE
+"CHVA","saved","","Global","Global","",FALSE
+"CHVG","saved","","Global","Global","",FALSE
+"CHVR","saved","","Global","Global","",FALSE
+"CHXA","saved","","Global","Global","",FALSE
+"CIFL","saved","","Global","Global","",FALSE
+"CIKA","saved","","Global","Global","",FALSE
+"CILB","saved","","Global","Global","",FALSE
+"CIPI","saved","","Global","Global","",FALSE
+"CIPO","saved","","Global","Global","",FALSE
+"CISP","saved","","Global","Global","",FALSE
+"CIVR","saved","","Global","Global","",FALSE
+"CLSP","saved","","Global","Global","",FALSE
+"COAY","saved","","Group-specific","Group-specific","",FALSE
+"CODO","saved","","Global","Global","",FALSE
+"COGA","saved","","Group-specific","Global","",FALSE
+"CTBI","saved","","Global","Global","",FALSE
+"CTCY","saved","","Global","Global","",FALSE
+"CTHA","saved","","Group-specific","Global","",FALSE
+"CTSP","saved","","Global","Global","",FALSE
+"CTSR","saved","","Group-specific","Global","",FALSE
+"DAAR","saved","","Global","Global","",FALSE
+"DAMS","saved","","Global","Global","",FALSE
+"DARE","saved","","Global","Global","",FALSE
+"DASY","skipped","belt factor missing",NA,"Global","",FALSE
+"DATR","saved","","Global","Global","",FALSE
+"DEMA","saved","","Global","Global","",FALSE
+"DIHY","saved","","Global","Group-specific","",FALSE
+"ECBC","saved","","Global","Global","",FALSE
+"ECNE","saved","","Global","Global","",FALSE
+"ECOP","saved","","Global","Global","",FALSE
+"ELBI","saved","","Group-specific","Group-specific","",FALSE
+"ELVA","saved","","Global","Global","",FALSE
+"EMPE","saved","","Global","Global","",FALSE
+"EPFA","saved","","Group-specific","Global","",FALSE
+"EPHE","saved","","Group-specific","Global","",FALSE
+"EPHO","saved","","Group-specific","Global","",FALSE
+"EPIN","saved","","Group-specific","Global","",FALSE
+"EPLA","skipped","belt factor missing",NA,"Global","",FALSE
+"EPMA","saved","","Global","Global","",FALSE
+"EPMC","saved","","Global","Global","",FALSE
+"EPME","saved","","Group-specific","Global","",FALSE
+"EPML","saved","","Group-specific","Global","",FALSE
+"EPPO","skipped","tow factor missing","Global",NA,"",FALSE
+"EPSL","saved","","Global","Global","",FALSE
+"EPSO","saved","","Global","Global","",FALSE
+"EPSP","saved","","Group-specific","Global","",FALSE
+"EPTA","saved","","Group-specific","Global","",FALSE
+"EXBR","saved","","Global","Global","",FALSE
+"FICO","saved","","Group-specific","Group-specific","",FALSE
+"FILE","skipped","tow factor missing","Global",NA,"",FALSE
+"FISH","saved","","Global","Global","",FALSE
+"FOFL","saved","","Global","Global","",FALSE
+"FOLO","saved","","Global","Global","",FALSE
+"FUSI","skipped","tow factor missing","Global",NA,"",FALSE
+"GACU","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"GEWA","saved","","Global","Global","",FALSE
+"GNAU","saved","","Group-specific","Global","",FALSE
+"GOAT","saved","","Global","Global","",FALSE
+"GOVA","saved","","Group-specific","Global","",FALSE
+"GRAL","saved","","Group-specific","Global","",FALSE
+"GRBI","skipped","belt factor missing",NA,"Global","",FALSE
+"GROU","saved","","Global","Global","",FALSE
+"GRSE","saved","","Global","Global","",FALSE
+"GYFL","saved","","Group-specific","Global","",FALSE
+"GYJA","saved","","Group-specific","Global","",FALSE
+"GYME","saved","","Group-specific","Global","",FALSE
+"GYMI","saved","","Global","Global","",FALSE
+"GYSP","saved","","Global","Global","",FALSE
+"GYUC","saved","","Global","Global","",FALSE
+"GYUN","saved","","Global","Global","",FALSE
+"GYZE","saved","","Global","Global","",FALSE
+"HABI","saved","","Global","Global","",FALSE
+"HACH","saved","","Global","Global","",FALSE
+"HAHA","saved","","Global","Global","",FALSE
+"HAHO","saved","","Group-specific","Global","",FALSE
+"HALF","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"HAMA","saved","","Global","Global","",FALSE
+"HAME","saved","","Global","Global","",FALSE
+"HAMT","saved","","Group-specific","Global","",FALSE
+"HAOR","saved","","Group-specific","Global","",FALSE
+"HAPR","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"HASP","saved","","Global","Global","",FALSE
+"HATR","saved","","Global","Global","",FALSE
+"HAWK","saved","","Global","Global","",FALSE
+"HECA","saved","","Global","Global","",FALSE
+"HECH","saved","","Global","Global","",FALSE
+"HEDI","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"HEFA","saved","","Group-specific","Global","",FALSE
+"HEME","saved","","Group-specific","Global","",FALSE
+"HEMO","saved","","Group-specific","Global","",FALSE
+"HEPO","saved","","Global","Global","",FALSE
+"HESI","saved","","Global","Global","",FALSE
+"HETH","saved","","Group-specific","Global","",FALSE
+"HIFA","skipped","belt factor missing",NA,"Global","",FALSE
+"HILO","saved","","Group-specific","Group-specific","",FALSE
+"HOAN","saved","","Global","Global","",FALSE
+"HOCU","saved","","Global","Global","",FALSE
+"HODO","saved","","Group-specific","Global","",FALSE
+"HOST","saved","","Global","Global","",FALSE
+"JACK","saved","","Global","Global","",FALSE
+"KUSP","saved","","Global","Global","",FALSE
+"KYCI","saved","","Group-specific","Global","",FALSE
+"KYPA","saved","","Group-specific","Global","",FALSE
+"KYVA","saved","","Global","Global","",FALSE
+"LABI","saved","","Global","Global","",FALSE
+"LADI","saved","","Global","Global","",FALSE
+"LAMI","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"LAPE","saved","","Global","Global","",FALSE
+"LARU","saved","","Global","Global","",FALSE
+"LAUN","saved","","Global","Global","",FALSE
+"LAXA","saved","","Global","Global","",FALSE
+"LEER","saved","","Global","Global","",FALSE
+"LEHA","saved","","Group-specific","Global","",FALSE
+"LEOB","saved","","Global","Global","",FALSE
+"LEOL","saved","","Group-specific","Group-specific","",FALSE
+"LERU","saved","","Group-specific","Global","",FALSE
+"LETA","saved","","Global","Global","",FALSE
+"LETH","saved","","Group-specific","Group-specific","",FALSE
+"LEXA","saved","","Global","Global","",FALSE
+"LUAR","saved","","Global","Global","",FALSE
+"LUBO","saved","","Group-specific","Group-specific","",FALSE
+"LUFU","saved","","Group-specific","Global","",FALSE
+"LUGI","saved","","Group-specific","Global","",FALSE
+"LUKA","saved","","Group-specific","Global","",FALSE
+"LUMO","saved","","Group-specific","Group-specific","",FALSE
+"LUSE","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"MABR","saved","","Group-specific","Global","",FALSE
+"MACO","saved","","Global","Group-specific","",FALSE
+"MALA","saved","","Group-specific","Global","",FALSE
+"MAMA","saved","","Group-specific","Group-specific","",FALSE
+"MAME","saved","","Global","Global","",FALSE
+"MANI","saved","","Group-specific","Group-specific","",FALSE
+"MEAT","saved","","Global","Global","",FALSE
+"MENI","saved","","Group-specific","Global","",FALSE
+"MEVI","saved","","Group-specific","Global","",FALSE
+"MOGR","saved","","Group-specific","Group-specific","",FALSE
+"MORA","skipped","tow factor missing","Global",NA,"",FALSE
+"MUFL","saved","","Group-specific","Global","",FALSE
+"MUPF","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"MUVA","saved","","Group-specific","Global","",FALSE
+"MYAD","saved","","Global","Global","",FALSE
+"MYAM","saved","","Group-specific","Global","",FALSE
+"MYBE","saved","","Group-specific","Global","",FALSE
+"MYKU","saved","","Global","Global","",FALSE
+"MYMU","saved","","Global","Global","",FALSE
+"MYSP","saved","","Group-specific","Global","",FALSE
+"MYVI","saved","","Global","Global","",FALSE
+"MYVL","saved","","Global","Global","",FALSE
+"NAAN","saved","","Global","Group-specific","",FALSE
+"NABH","saved","","Global","Group-specific","",FALSE
+"NABR","saved","","Group-specific","Group-specific","",FALSE
+"NACA","skipped","tow factor missing","Global",NA,"",FALSE
+"NAHE","saved","","Group-specific","Group-specific","",FALSE
+"NALI","saved","","Group-specific","Global","",FALSE
+"NALO","saved","","Global","Global","",FALSE
+"NASP","saved","","Group-specific","Group-specific","",FALSE
+"NATH","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"NATO","saved","","Group-specific","Group-specific","",FALSE
+"NAUN","saved","","Group-specific","Group-specific","",FALSE
+"NAVL","saved","","Group-specific","Group-specific","",FALSE
+"NEAG","saved","","Global","Global","",FALSE
+"NEAR","saved","","Global","Global","",FALSE
+"NEED","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"NEFE","saved","","Global","Group-specific","",FALSE
+"NEOP","saved","","Group-specific","Global","",FALSE
+"NESA","saved","","Group-specific","Global","",FALSE
+"NESP","saved","","Global","Global","",FALSE
+"NOTA","saved","","Global","Global","",FALSE
+"ODNI","saved","","Group-specific","Global","",FALSE
+"OPPU","saved","","Group-specific","Group-specific","",FALSE
+"OSAN","saved","","Global","Global","",FALSE
+"OSAP","saved","","Global","Global","",FALSE
+"OSCU","saved","","Global","Global","",FALSE
+"OSLU","saved","","Global","Global","",FALSE
+"OSME","saved","","Group-specific","Global","",FALSE
+"OSNO","saved","","Global","Global","",FALSE
+"OXBI","saved","","Global","Global","",FALSE
+"OXDI","saved","","Global","Global","",FALSE
+"OXLO","saved","","Global","Global","",FALSE
+"OXOR","saved","","Global","Global","",FALSE
+"OXSP","saved","","Global","Global","",FALSE
+"OXUN","saved","","Group-specific","Global","",FALSE
+"PAAR","saved","","Global","Global","",FALSE
+"PABA","saved","","Group-specific","Global","",FALSE
+"PACI","saved","","Global","Global","",FALSE
+"PACL","skipped","tow factor missing","Global",NA,"",FALSE
+"PACY","saved","","Group-specific","Global","",FALSE
+"PAFA","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"PAFO","saved","","Group-specific","Global","",FALSE
+"PAHE","saved","","Group-specific","Global","",FALSE
+"PAHP","saved","","Group-specific","Global","",FALSE
+"PAIN","saved","","Group-specific","Global","",FALSE
+"PAMT","saved","","Global","Global","",FALSE
+"PAMU","saved","","Group-specific","Global","",FALSE
+"PAPL","saved","","Group-specific","Global","",FALSE
+"PAPR","saved","","Global","Global","",FALSE
+"PARR","saved","","Group-specific","Group-specific","",FALSE
+"PASE","skipped","belt factor missing",NA,"Global","",FALSE
+"PECA","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"PEJA","saved","","Global","Global","",FALSE
+"PEME","saved","","Global","Global","",FALSE
+"PEOU","saved","","Group-specific","Global","",FALSE
+"PERV","saved","","Global","Global","",FALSE
+"PESP","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"PLAB","skipped","belt factor missing",NA,"Global","",FALSE
+"PLAL","skipped","belt factor missing",NA,"Global","",FALSE
+"PLDI","saved","","Global","Global","",FALSE
+"PLGI","saved","","Global","Global","",FALSE
+"PLIM","saved","","Global","Global","",FALSE
+"PLJO","saved","","Global","Global","",FALSE
+"PLLA","saved","","Global","Global","",FALSE
+"PLLD","saved","","Global","Global","",FALSE
+"PLLE","saved","","Global","Global","",FALSE
+"PLLI","saved","","Global","Global","",FALSE
+"PLLV","saved","","Global","Group-specific","",FALSE
+"PLOR","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"PLPH","saved","","Global","Global","",FALSE
+"PLPI","saved","","Group-specific","Group-specific","",FALSE
+"PLRH","saved","","Global","Global","",FALSE
+"PLTA","saved","","Global","Global","",FALSE
+"PLTE","saved","","Global","Global","",FALSE
+"PLVI","saved","","Global","Global","",FALSE
+"POGU","saved","","Global","Global","",FALSE
+"POIM","saved","","Group-specific","Global","",FALSE
+"POPA","saved","","Global","Global","",FALSE
+"POPU","saved","","Global","Global","",FALSE
+"POSE","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"POVA","saved","","Global","Global","",FALSE
+"PREX","saved","","Global","Global","",FALSE
+"PRFR","saved","","Global","Global","",FALSE
+"PRHA","saved","","Global","Global","",FALSE
+"PRKA","saved","","Global","Global","",FALSE
+"PSAT","saved","","Global","Global","",FALSE
+"PSAU","saved","","Global","Global","",FALSE
+"PSBI","saved","","Global","Global","",FALSE
+"PSCE","saved","","Global","Global","",FALSE
+"PSCO","saved","","Global","Global","",FALSE
+"PSEV","saved","","Global","Global","",FALSE
+"PSFL","skipped","belt factor missing",NA,"Global","",FALSE
+"PSFU","skipped","belt factor missing",NA,"Global","",FALSE
+"PSHE","saved","","Global","Global","",FALSE
+"PSHT","saved","","Global","Global","",FALSE
+"PSMO","saved","","Group-specific","Global","",FALSE
+"PSOC","saved","","Global","Global","",FALSE
+"PSPA","saved","","Global","Global","",FALSE
+"PSSL","saved","","Global","Global","",FALSE
+"PSSP","saved","","Global","Global","",FALSE
+"PSTE","saved","","Global","Global","",FALSE
+"PSYA","saved","","Global","Global","",FALSE
+"PTAN","skipped","tow factor missing","Global",NA,"",FALSE
+"PTCR","saved","","Global","Global","",FALSE
+"PTEN","saved","","Global","Global","",FALSE
+"PTMA","saved","","Global","Global","",FALSE
+"PTTI","saved","","Group-specific","Global","",FALSE
+"PUFF","saved","","Global","Global","",FALSE
+"PYDI","saved","","Group-specific","Global","",FALSE
+"RABB","saved","","Global","Global","",FALSE
+"RHAC","saved","","Global","Global","",FALSE
+"RHRE","saved","","Group-specific","Global","",FALSE
+"SACA","saved","","Group-specific","Global","",FALSE
+"SADI","saved","","Global","Global","",FALSE
+"SAMI","saved","","Global","Global","",FALSE
+"SAPP","saved","","Global","Global","",FALSE
+"SASP","saved","","Group-specific","Global","",FALSE
+"SATI","saved","","Group-specific","Global","",FALSE
+"SCAL","saved","","Group-specific","Group-specific","",FALSE
+"SCCL","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"SCDM","saved","","Global","Global","",FALSE
+"SCFE","saved","","Global","Global","",FALSE
+"SCFO","saved","","Group-specific","Group-specific","",FALSE
+"SCFR","saved","","Group-specific","Global","",FALSE
+"SCFU","saved","","Global","Global","",FALSE
+"SCGH","saved","","Group-specific","Global","",FALSE
+"SCGL","saved","","Group-specific","Global","",FALSE
+"SCLI","saved","","Global","Global","",FALSE
+"SCLY","saved","","Global","Group-specific","",FALSE
+"SCNI","saved","","Global","Global","",FALSE
+"SCOV","saved","","Group-specific","Global","",FALSE
+"SCPP","skipped","tow factor missing","Global",NA,"",FALSE
+"SCPS","saved","","Group-specific","Global","",FALSE
+"SCRU","saved","","Group-specific","Group-specific","",FALSE
+"SCSC","saved","","Group-specific","Global","",FALSE
+"SCSI","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"SCSP","saved","","Group-specific","Group-specific","",FALSE
+"SCXA","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"SECR","saved","","Global","Global","",FALSE
+"SEDU","saved","","Global","Global","",FALSE
+"SEOX","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"SIAR","saved","","Group-specific","Global","",FALSE
+"SIPN","saved","","Global","Global","",FALSE
+"SISI","saved","","Global","Global","",FALSE
+"SISP","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"SNAP","skipped","tow factor missing","Global",NA,"",FALSE
+"SNDP","skipped","tow factor missing","Global",NA,"",FALSE
+"SOLD","saved","","Global","Global","",FALSE
+"SPBA","saved","","Global","Group-specific","",FALSE
+"SPDE","saved","","Global","Global","",FALSE
+"SPHE","saved","","Global","Global","",FALSE
+"SPQE","saved","","Global","Group-specific","",FALSE
+"STAL","saved","","Global","Global","",FALSE
+"STBN","saved","","Global","Global","",FALSE
+"STFA","saved","","Global","Global","",FALSE
+"STNI","saved","","Global","Global","",FALSE
+"STSP","saved","","Global","Global","",FALSE
+"STST","saved","","Global","Global","",FALSE
+"STTR","saved","","Global","Global","",FALSE
+"SUBU","saved","","Group-specific","Global","",FALSE
+"SUCH","saved","","Group-specific","Global","",FALSE
+"SUFR","saved","","Global","Global","",FALSE
+"SURG","saved","","Group-specific","Global","",FALSE
+"SWEE","saved","","Global","Global","",FALSE
+"TAME","saved","","Global","Group-specific","",FALSE
+"THAM","saved","","Global","Global","",FALSE
+"THHA","saved","","Global","Global","",FALSE
+"THJA","saved","","Global","Global","",FALSE
+"THLN","saved","","Global","Global","",FALSE
+"THLU","saved","","Group-specific","Global","",FALSE
+"THPU","saved","","Group-specific","Global","",FALSE
+"THQU","saved","","Global","Global","",FALSE
+"THSP","saved","","Global","Global","",FALSE
+"THTR","saved","","Global","Global","",FALSE
+"TRBA","saved","","Global","Global","",FALSE
+"TRBL","skipped","belt factor missing",NA,"Global","",FALSE
+"TRIG","saved","","Global","Global","",FALSE
+"TROB","saved","","Group-specific","Group-specific","",FALSE
+"TUNA","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"TYCR","saved","","Global","Global","",FALSE
+"URAS","skipped","belt factor missing",NA,"Global","",FALSE
+"URGR","skipped","belt factor missing; tow factor missing",NA,NA,"",FALSE
+"VAAL","saved","","Global","Global","",FALSE
+"VALO","saved","","Group-specific","Group-specific","",FALSE
+"VAST","skipped","tow factor missing","Global",NA,"",FALSE
+"WENI","saved","","Global","Global","",FALSE
+"WRAS","saved","","Group-specific","Global","",FALSE
+"XAAU","saved","","Global","Global","",FALSE
+"XACA","saved","","Global","Global","",FALSE
+"XAME","saved","","Global","Global","",FALSE
+"ZACO","saved","","Global","Global","",FALSE
+"ZEFL","saved","","Global","Global","",FALSE
+"ZESC","saved","","Global","Global","",FALSE
+"ZEVE","saved","","Group-specific","Global","",FALSE
